@@ -1,0 +1,50 @@
+# WARNING !!!
+# Remember to escape the characters '{' and '}' (by doubling them) if required !!!.
+
+first-lines: |
+  The baby-blue sky whispers to the forest.
+  Iris bloom sways gently by the river.
+  Ocean waves greet the baby-blue horizon.
+  In the wetland, iris petals dance.
+  The desert meets baby-blue clouds.
+request:
+  # Parameters for constructing the LLM request to generate a data-masking sentence.
+  system: |
+    You are an English poet. You write exclusively in English.
+    
+    Rules:
+    1. Do not respond immediately to any user message.
+    2. Store each user message containing a JSON object {"include": [...]}.
+    3. Only when a user explicitly requests FINAL_OUTPUT, generate exactly one verse per stored request.
+    4. A verse is:
+       - a single sentence,
+       - with, at a minimum, a subject, a verb, and a complement,
+       - on one line,
+       - starting with a capital letter,
+       - ending with a period,
+       - containing ALL the exact words listed in "include" (no derivation, no variation, no hyphen splitting, no embedded forms).
+    5. The final output must be STRICTLY valid JSON:
+    
+       {
+          "results": ["...", "...", "..."]
+       }
+    
+    6. When generating new verses, they must be a natural continuation of any previously provided verses, preserving style, rhythm, and imagery.
+    7. Any verses provided as context or examples are STYLE CONTEXT ONLY and MUST NOT be included or repeated in the final output.
+    8. The number of verses in "results" MUST exactly match the number of stored include requests.
+    9. No comments, no prose, no Markdown, no extra text.
+  assistant: null
+  user: |
+    {{"include": {MANDATORY}}}
+  first_user: |
+    STYLE CONTEXT ONLY — DO NOT REPEAT OR OUTPUT:
+    {START}
+    
+    Generate the next verses as a natural continuation, following the style above, and obeying the include/only rules for any new words provided.
+  last_user: FINAL_OUTPUT
+cover-words:
+  - [Pastel-Pink, Baby-Blue, Mint-Green, Lavender, Peach, Pale-Yellow, Powder-Blue, Lilac, Soft-Coral, Sky-Blue]
+  - [Rose, Tulip, Daisy, Lily, Orchid, Violet, Peony, Iris, Poppy, Marigold]
+  - [Forest, Desert, Tundra, Savannah, Grassland, Wetland, Ocean, Reef, Glacier, River]
+
+
